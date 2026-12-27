@@ -168,7 +168,8 @@ When deploying:
 
 If Streamlit Cloud reports `ModuleNotFoundError`, verify that
 `requirements.txt` is in the repository root and contains `joblib==1.4.2`.
-The app cannot import `joblib` unless dependency installation completes.
+The app loads the model artifacts with Python's built-in `pickle`, so
+`joblib` is no longer required at application runtime.
 
 ## Screenshots
 

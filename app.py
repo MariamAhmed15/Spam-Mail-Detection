@@ -1,8 +1,8 @@
 """Streamlit application for spam email detection."""
 
+import pickle
 from pathlib import Path
 
-import joblib
 import streamlit as st
 
 from text_preprocessing import clean_text
@@ -20,7 +20,11 @@ def load_artifacts():
         raise FileNotFoundError(
             "Model files are missing. Run the notebook to create them."
         )
-    return joblib.load(MODEL_PATH), joblib.load(VECTORIZER_PATH)
+    with MODEL_PATH.open("rb") as model_file:
+        model = pickle.load(model_file)
+    with VECTORIZER_PATH.open("rb") as vectorizer_file:
+        vectorizer = pickle.load(vectorizer_file)
+    return model, vectorizer
 
 
 def clear_input() -> None:
