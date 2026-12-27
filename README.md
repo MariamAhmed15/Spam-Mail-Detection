@@ -1,6 +1,7 @@
 # Spam Email Detection
 
 An end-to-end Machine Learning project that classifies an email or SMS message as **Spam** or **Ham** (legitimate).
+Streamlit app : https://spam-mail-detection-cqwyaqzdjfhh7wcrffzjsp.streamlit.app/
 
 ## Project Overview
 
