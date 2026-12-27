@@ -154,6 +154,22 @@ streamlit run app.py
 
 Open the local URL shown by Streamlit, paste a message, and select **Predict**.
 
+## Streamlit Community Cloud
+
+The project includes `runtime.txt` so Streamlit Cloud uses Python 3.11. This
+matches the tested environment and prevents incompatible wheel builds.
+
+When deploying:
+
+1. Push the latest `requirements.txt`, `runtime.txt`, `app.py`,
+   `text_preprocessing.py`, and `model/` files to the GitHub repository.
+2. In Streamlit Cloud, select `app.py` as the main file.
+3. Reboot the app after the repository is updated.
+
+If Streamlit Cloud reports `ModuleNotFoundError`, verify that
+`requirements.txt` is in the repository root and contains `joblib==1.4.2`.
+The app cannot import `joblib` unless dependency installation completes.
+
 ## Screenshots
 
 Add screenshots of the Streamlit interface and notebook results to a `screenshots` folder, then link them here.
